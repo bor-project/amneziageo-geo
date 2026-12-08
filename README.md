@@ -28,13 +28,13 @@ Mirrors: `https://cdn.jsdelivr.net/gh/bor-project/amneziageo-geo@release/geoip.d
 | `geosite:ag-tiktok` | Names of TikTok hosts (API, images, video, live) for a template to resolve |
 | `geoip:ag-discord-voice` | Discord voice for clients that route by address: the address space Discord holds itself, where the voice servers of its sites stand |
 | `geoip:ag-google` | Google APIs and services on IPv4 and IPv6, excluding published Google Cloud customer ranges |
-| `geosite:ag-google` | Exact Chrome Variations and Gemini in Chrome hostnames |
+| `geosite:ag-google-gemini` | Exact Chrome Variations and Gemini in Chrome hostnames |
 
 Every key starts with `ag-`, so it never replaces a key of another source.
 
 After refreshing the project's geo sources in the panel, add `geoip:ag-google` alongside
-`geoip:google` in a Google routing rule. Use `geosite:ag-google` for a rule scoped to
-Chrome Variations and Gemini in Chrome.
+`geoip:google` in a Google routing rule. Use `geosite:ag-google-gemini` for a rule scoped to
+Chrome Variations and Gemini in Chrome. The panel combines IP ranges and names that share a key.
 
 The Google ranges are an address-space difference of [`goog.json`][goog] and [`cloud.json`][cloud].
 
