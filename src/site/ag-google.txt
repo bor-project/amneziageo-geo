@@ -1,0 +1,7 @@
+# Chrome Variations and Gemini in Chrome.
+clientservices.googleapis.com
+gemini.google.com
+gemini.gstatic.com
+geminiweb-pa.clients.google.com
+geminiweb-pa.clients6.google.com
+geminiweb-pa.googleapis.com

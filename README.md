@@ -27,8 +27,16 @@ Mirrors: `https://cdn.jsdelivr.net/gh/bor-project/amneziageo-geo@release/geoip.d
 | `geoip:ag-tiktok` | TikTok for clients that route by address: the networks its names answer with from our servers and from Russia |
 | `geosite:ag-tiktok` | Names of TikTok hosts (API, images, video, live) for a template to resolve |
 | `geoip:ag-discord-voice` | Discord voice for clients that route by address: the address space Discord holds itself, where the voice servers of its sites stand |
+| `geoip:ag-google` | Google APIs and services on IPv4 and IPv6, excluding published Google Cloud customer ranges |
+| `geosite:ag-google` | Exact Chrome Variations and Gemini in Chrome hostnames |
 
 Every key starts with `ag-`, so it never replaces a key of another source.
+
+After refreshing the project's geo sources in the panel, add `geoip:ag-google` alongside
+`geoip:google` in a Google routing rule. Use `geosite:ag-google` for a rule scoped to
+Chrome Variations and Gemini in Chrome.
+
+The Google ranges are an address-space difference of [`goog.json`][goog] and [`cloud.json`][cloud].
 
 ## Lists
 
@@ -47,3 +55,6 @@ without the network.
 
 The names of `geosite:ag-tiktok` come in part from [rekryt/iplist](https://github.com/rekryt/iplist) under the MIT
 License, see `NOTICE.md`.
+
+[goog]: https://www.gstatic.com/ipranges/goog.json
+[cloud]: https://www.gstatic.com/ipranges/cloud.json
