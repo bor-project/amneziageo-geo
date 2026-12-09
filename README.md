@@ -27,23 +27,24 @@ Mirrors: `https://cdn.jsdelivr.net/gh/bor-project/amneziageo-geo@release/geoip.d
 | `geoip:ag-tiktok` | TikTok for clients that route by address: the networks its names answer with from our servers and from Russia |
 | `geosite:ag-tiktok` | Names of TikTok hosts (API, images, video, live) for a template to resolve |
 | `geoip:ag-discord-voice` | Discord voice for clients that route by address: the address space Discord holds itself, where the voice servers of its sites stand |
-| `geoip:ag-google` | Google APIs and services on IPv4 and IPv6, excluding published Google Cloud customer ranges |
-| `geosite:ag-google-gemini` | Exact Chrome Variations and Gemini in Chrome hostnames |
+| `geoip:ag-google` | Google service networks and all networks from `geoip:ag-youtube` |
+| `geosite:ag-google` | Exact Chrome Variations and Gemini in Chrome hostnames |
 
 Every key starts with `ag-`, so it never replaces a key of another source.
 
-After refreshing the project's geo sources in the panel, add `geoip:ag-google` alongside
-`geoip:google` in a Google routing rule. Use `geosite:ag-google-gemini` for a rule scoped to
-Chrome Variations and Gemini in Chrome. The panel combines IP ranges and names that share a key.
+After refreshing the project's geo sources, add `geoip:ag-google` to a Google routing rule.
+The panel combines IP ranges and names that share a key. For an existing Gemini-only rule,
+replace `geosite:ag-google-gemini` with the exact hostnames in `src/site/ag-google.txt`.
 
-The Google ranges are an address-space difference of [`goog.json`][goog] and [`cloud.json`][cloud].
+The Google service ranges are an address-space difference of [`goog.json`][goog] and
+[`cloud.json`][cloud]. The build adds the ranges from `ag-youtube` to that result.
 
 ## Lists
 
 One file per key, named after the key: `src/ip/ag-youtube.txt` is `geoip:ag-youtube`, `src/site/ag-tiktok.txt` is
 `geosite:ag-tiktok`. `#` starts a comment.
 
-- `src/ip`: a line holds one global network.
+- `src/ip`: a line holds one global network. `include:ag-key` adds another IP list.
 - `src/site`: a line holds one name, asked as it is; `domain:` before a name takes its subdomains too.
 
 A push to `master` builds `geoip.dat` and `geosite.dat` and publishes them with their `.sha256sum` files to the

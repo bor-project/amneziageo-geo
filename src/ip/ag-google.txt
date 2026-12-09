@@ -1,6 +1,8 @@
 # Google APIs and services. Snapshot 2026-12-08.
 # https://www.gstatic.com/ipranges/goog.json minus https://www.gstatic.com/ipranges/cloud.json
 
+include:ag-youtube
+
 8.8.4.0/24
 8.8.8.0/24
 8.35.200.0/21

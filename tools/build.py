@@ -96,11 +96,23 @@ def decode_site(data):
     return lists
 
 
-def read(path):
+def read(path, parents=()):
+    trail = (*parents, path)
     nets = []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         text = line.split("#", 1)[0].strip()
         if not text:
+            continue
+        if text.startswith("include:"):
+            key = text.removeprefix("include:")
+            if not KEY.fullmatch(key):
+                sys.exit(f"{path}:{number}: invalid include key {key!r}")
+            target = path.with_name(f"{key}.txt")
+            if target in trail:
+                sys.exit(f"{path}:{number}: include cycle with {key}")
+            if not target.is_file():
+                sys.exit(f"{path}:{number}: included list {key} is missing")
+            nets.extend(read(target, trail))
             continue
         try:
             net = ipaddress.ip_network(text)
